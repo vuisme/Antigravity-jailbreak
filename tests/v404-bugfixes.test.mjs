@@ -187,7 +187,7 @@ test('v4.0.4: FallbackSidecarApp serves /, /preload.js, and /api/state with X-Si
 
     const page = await httpCall(`${base}/`)
     assert.equal(page.status, 200)
-    assert.ok(page.text.includes('无限N代'))
+    assert.ok(page.text.includes('Vô Hạn N-Gen') || page.text.includes('无限N代'))
 
     const unauth = await httpCall(`${base}/api/state`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
     assert.equal(unauth.status, 401, 'POST /api/state without token must return 401')

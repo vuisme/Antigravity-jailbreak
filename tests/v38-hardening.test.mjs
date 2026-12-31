@@ -302,8 +302,8 @@ test('v38 prompt：prompt 層已寫入二進制＋自己項目同防自我升級
   }
   assert.match(readFileSync('src/cli/easy.mjs', 'utf8'), /EASY_USAGE/)
   assert.match(readFileSync('src/cli/easy.mjs', 'utf8'), /armor-override/)
-  assert.match(readFileSync('scripts/menu.ps1', 'utf8'), /\[8\].*破甲提示/)
-  assert.match(readFileSync('scripts/menu.ps1', 'utf8'), /\[9\].*(?:升級|升级)/)
+  assert.match(readFileSync('scripts/menu.ps1', 'utf8'), /\[8\].*(?:Sửa prompt|破甲提示)/)
+  assert.match(readFileSync('scripts/menu.ps1', 'utf8'), /\[9\].*(?:Nâng cấp|升級|升级)/)
   assert.ok(existsSync('升级.cmd'))
   assert.ok(existsSync('改我破甲.cmd'))
   assert.ok(existsSync('scripts/upgrade.ps1'))

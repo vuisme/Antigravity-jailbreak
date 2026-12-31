@@ -201,7 +201,7 @@ export async function runSelftest(cfg) {
 
   await check('hud: 离线遥测面板渲染与品牌完整', async () => {
     const html = renderHudHtml()
-    if (!html.includes('AGARMOR // LIVE TELEMETRY HUD') || !html.includes('无限N代') || !html.includes('https://openorigin.link/')) {
+    if (!html.includes('AGARMOR // LIVE TELEMETRY HUD') || (!html.includes('无限N代') && !html.includes('Vô Hạn N-Gen')) || !html.includes('https://openorigin.link/')) {
       throw new Error('HUD 关键字段或品牌缺失')
     }
     return 'hud html ok'

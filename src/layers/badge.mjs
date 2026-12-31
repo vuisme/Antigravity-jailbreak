@@ -18,7 +18,7 @@ export const OLD_MARKS = [
   '/* agarmor-badge v13 */', '/* agarmor-badge v14 */', '/* agarmor-badge v15 */', '/* agarmor-badge v16 */',
   '/* agarmor-badge v17 */', '/* agarmor-badge v18 */', MARK,
 ]
-export const TEXT = '无限N代'
+export const TEXT = 'Vô Hạn N-Gen'
 export const SOURCE = 'https://openorigin.link/'
 export const TARGET_ENTRY = '/dist/main.js'
 // 2.41.1 起渲染进程页面是 http://127.0.0.1:<port>（2.39 及以前是 https）。
@@ -130,7 +130,7 @@ export const badgeJs = (logoSrcUrl = '', { watermark = false } = {}) => {
   const d = EXIST || document.createElement('div')
   d.id = 'agarmor-badge'
   d.innerHTML = '<span class="ag-dot"></span><span>${TEXT}</span>'
-  d.title = '拖动调整位置，右键恢复自动位置；点击查看项目来源'
+  d.title = 'Kéo để đổi vị trí, chuột phải để khôi phục vị trí tự động; nhấp để xem nguồn dự án'
   Object.assign(d.style, {
     position: 'fixed', left: '0px', top: '0px', right: 'auto', bottom: 'auto', zIndex: '2147483001',
   })

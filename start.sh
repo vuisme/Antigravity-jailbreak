@@ -21,33 +21,33 @@ fi
 
 pause_menu() {
   echo ""
-  read -r -p "按回车返回菜单..." _ || true
+  read -r -p "Nhấn Enter để quay lại menu..." _ || true
 }
 
 while true; do
   PORT="$(port_of)"
   FRAME="$(frame_of)"
-  ALIVE="未运行"
+  ALIVE="Chưa chạy"
   if command -v curl >/dev/null 2>&1 && curl -fsS --noproxy '*' "http://127.0.0.1:$PORT/__agarmor_alive" >/dev/null 2>&1; then
-    ALIVE="运行中 (:$PORT)"
+    ALIVE="Đang chạy (:$PORT)"
   fi
 
   echo "========================================================"
-  echo "  无限N代 · 反重力一键控制面板 ($OS)"
-  echo "  项目来源：O站 https://openorigin.link/"
+  echo "  Vô Hạn N-Gen · Bảng điều khiển nhanh AGArmor ($OS)"
+  echo "  Nguồn dự án: O-Station https://openorigin.link/"
   echo "========================================================"
-  echo "  本地代理 : $ALIVE"
-  echo "  当前帧   : $FRAME（推荐 auto）"
+  echo "  Proxy cục bộ  : $ALIVE"
+  echo "  Frame hiện tại: $FRAME (khuyên dùng auto)"
   echo "--------------------------------------------------------"
-  echo "  [1] 一键安装 / 升级修复（全量 · 新手首选）"
-  echo "  [2] 一键自检（status + verify + hud status）"
-  echo "  [3] 打开实时遥测 HUD 网页看板"
-  echo "  [4] 零修改宿主轻量安装（--native）"
-  echo "  [5] 修复 / 拉起本地代理"
-  echo "  [6] 一键完全卸载"
-  echo "  [0] 退出"
+  echo "  [1] Cài đặt / Nâng cấp & Sửa chữa một chạm (Toàn phần · Khuyên dùng)"
+  echo "  [2] Tự kiểm tra một chạm (status + verify + hud status)"
+  echo "  [3] Mở trang web Telemetry HUD trực tiếp"
+  echo "  [4] Cài đặt gọn nhẹ không sửa ứng dụng gốc (--native)"
+  echo "  [5] Sửa chữa / Khởi động Proxy cục bộ"
+  echo "  [6] Gỡ cài đặt hoàn toàn"
+  echo "  [0] Thoát"
   echo "--------------------------------------------------------"
-  read -r -p "请输入数字并按回车 [1-6, 0]: " CHOICE || exit 0
+  read -r -p "Nhập số lựa chọn và nhấn Enter [1-6, 0]: " CHOICE || exit 0
   echo ""
 
   case "$CHOICE" in
@@ -64,12 +64,12 @@ while true; do
       pause_menu
       ;;
     3)
-      if [ "$ALIVE" = "未运行" ]; then
-        echo "[!] 本地代理尚未运行，先尝试拉起..."
+      if [ "$ALIVE" = "Chưa chạy" ]; then
+        echo "[!] Proxy cục bộ chưa chạy, đang thử khởi động..."
         node "$CLI" divert start || true
       fi
       URL="http://127.0.0.1:$PORT/__agarmor_hud"
-      echo "[*] HUD 地址：$URL"
+      echo "[*] Địa chỉ HUD: $URL"
       if [ "$OS" = "Darwin" ]; then open "$URL" >/dev/null 2>&1 || true
       elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$URL" >/dev/null 2>&1 || true
       fi
@@ -81,7 +81,7 @@ while true; do
       pause_menu
       ;;
     5)
-      if [ "$ALIVE" != "未运行" ]; then
+      if [ "$ALIVE" != "Chưa chạy" ]; then
         node "$CLI" divert stop || true
       fi
       node "$CLI" divert start
@@ -96,7 +96,7 @@ while true; do
       exit 0
       ;;
     *)
-      echo "[!] 请输入 0 到 6 之间的数字。"
+      echo "[!] Vui lòng nhập một số từ 0 đến 6."
       ;;
   esac
 done

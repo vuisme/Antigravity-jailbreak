@@ -52,7 +52,7 @@ function Pause-Menu {
   try {
     if (-not [Console]::IsInputRedirected) {
       Write-Host ''
-      Read-Host '按回车返回菜单' | Out-Null
+      Read-Host 'Nhấn Enter để quay lại menu' | Out-Null
     }
   } catch {}
 }
@@ -64,40 +64,40 @@ function Set-FrameMode([string]$newFrame) {
     $obj.divert.frame = $newFrame
     $json = $obj | ConvertTo-Json -Depth 10
     [System.IO.File]::WriteAllText($CfgPath, $json + "`n", (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host ("[√] 已将 divert.frame 设为: $newFrame") -ForegroundColor Green
-    Write-Host '    提示：选 [5] 重启本地代理后立即生效（也可重启 Antigravity）。' -ForegroundColor Yellow
+    Write-Host ("[√] Đã đặt divert.frame thành: $newFrame") -ForegroundColor Green
+    Write-Host '    Gợi ý: Chọn [5] khởi động lại proxy cục bộ để có hiệu lực ngay (hoặc khởi động lại Antigravity).' -ForegroundColor Yellow
   } catch {
-    Write-Host ('[×] 写入配置失败：' + $_.Exception.Message) -ForegroundColor Red
+    Write-Host ('[×] Ghi cấu hình thất bại: ' + $_.Exception.Message) -ForegroundColor Red
   }
 }
 
 while ($true) {
   try { Clear-Host } catch {}
   $s = Get-KitSummary
-  $proxyText = if ($s.Alive) { "运行中 (:$($s.Port) · 盾牌 $($s.Shield) · 请求 $($s.Reqs))" } else { "未运行 (目标端口 :$($s.Port))" }
+  $proxyText = if ($s.Alive) { "Đang chạy (:$($s.Port) · Lá chắn $($s.Shield) · Yêu cầu $($s.Reqs))" } else { "Chưa chạy (cổng đích :$($s.Port))" }
   $proxyColor = if ($s.Alive) { 'Green' } else { 'Yellow' }
 
   Write-Host '========================================================' -ForegroundColor Green
-  Write-Host '  无限N代 · 反重力一键控制面板（新手直接按数字回车）' -ForegroundColor Green
-  Write-Host '  项目来源：O站 https://openorigin.link/' -ForegroundColor DarkGreen
+  Write-Host '  Vô Hạn N-Gen · Bảng điều khiển nhanh AGArmor (nhập số rồi nhấn Enter)' -ForegroundColor Green
+  Write-Host '  Nguồn dự án: O-Station https://openorigin.link/' -ForegroundColor DarkGreen
   Write-Host '========================================================' -ForegroundColor Green
-  Write-Host ('  本地代理 : ' + $proxyText) -ForegroundColor $proxyColor
-  Write-Host ('  当前帧   : ' + $s.Frame + '（推荐 auto 自动按模型/题型路由）') -ForegroundColor Cyan
+  Write-Host ('  Proxy cục bộ : ' + $proxyText) -ForegroundColor $proxyColor
+  Write-Host ('  Frame hiện tại: ' + $s.Frame + ' (khuyên dùng auto tự định tuyến theo mô hình/tác vụ)') -ForegroundColor Cyan
   Write-Host '--------------------------------------------------------' -ForegroundColor DarkGray
-  Write-Host '  [1] 零改盘一键安装（推荐 · 免改 exe/asar，保签名与汉化，适配 2.43.1+）' -ForegroundColor Green
-  Write-Host '  [2] 一键自检（状态 / 补丁 / 代理 / Token 遥测 / 内存重锚）' -ForegroundColor White
-  Write-Host '  [3] 打开实时遥测 HUD 网页看板（看额度、缓存命中率、盾牌）' -ForegroundColor White
-  Write-Host '  [4] 传统全量改盘安装（改 asar + exe 补丁 + 冻结更新器）' -ForegroundColor White
-  Write-Host '  [5] 修复 / 拉起本地代理（启动 divert + 后台看门狗）' -ForegroundColor White
-  Write-Host '  [6] 切换帧模式（auto / eng / fiction / neutral / home）' -ForegroundColor White
-  Write-Host '  [7] 一键完全卸载（还原到官方未装甲原样）' -ForegroundColor White
-  Write-Host '  [8] 修改自定义破甲提示词（打开 armor-override.md，保存关闭即生效）' -ForegroundColor White
-  Write-Host '  [9] 一键升级到最新版（自动 git pull 或下载最新 Release）' -ForegroundColor White
-  Write-Host '  [0] 退出' -ForegroundColor DarkGray
+  Write-Host '  [1] Cài đặt một chạm Không sửa đĩa (Khuyên dùng · giữ chữ ký exe/asar, hỗ trợ 2.43.1+)' -ForegroundColor Green
+  Write-Host '  [2] Tự kiểm tra toàn diện (Trạng thái / Bản vá / Proxy / Token / Bộ nhớ)' -ForegroundColor White
+  Write-Host '  [3] Mở trang web Telemetry HUD trực tiếp (xem hạn mức, tỉ lệ Cache, lá chắn)' -ForegroundColor White
+  Write-Host '  [4] Cài đặt sửa đĩa truyền thống (sửa asar + vá exe + đóng băng cập nhật)' -ForegroundColor White
+  Write-Host '  [5] Sửa chữa / Khởi động Proxy cục bộ (chạy divert + watchdog chạy nền)' -ForegroundColor White
+  Write-Host '  [6] Chuyển chế độ Frame (auto / eng / fiction / neutral / home)' -ForegroundColor White
+  Write-Host '  [7] Gỡ cài đặt hoàn toàn (khôi phục về trạng thái gốc chính thức)' -ForegroundColor White
+  Write-Host '  [8] Sửa prompt tùy chỉnh (mở armor-override.md, lưu và đóng để áp dụng)' -ForegroundColor White
+  Write-Host '  [9] Nâng cấp một chạm lên bản mới nhất (tự động git pull hoặc tải Release mới)' -ForegroundColor White
+  Write-Host '  [0] Thoát' -ForegroundColor DarkGray
   Write-Host '--------------------------------------------------------' -ForegroundColor DarkGray
 
   if ([Console]::IsInputRedirected) { break }
-  $choice = (Read-Host '请输入数字并按回车 [1-9, 0]').Trim()
+  $choice = (Read-Host 'Nhập số lựa chọn và nhấn Enter [1-9, 0]').Trim()
   Write-Host ''
 
   switch ($choice) {
@@ -110,11 +110,11 @@ while ($true) {
     '3' {
       $url = "http://127.0.0.1:$($s.Port)/__agarmor_hud"
       if (-not $s.Alive) {
-        Write-Host '[!] 本地代理尚未运行，先尝试拉起...' -ForegroundColor Yellow
+        Write-Host '[!] Proxy cục bộ chưa chạy, đang thử khởi động...' -ForegroundColor Yellow
         & node $Cli divert start --watchdog
       }
-      Write-Host ("[*] 正在浏览器打开 HUD：$url") -ForegroundColor Cyan
-      try { Start-Process $url } catch { Write-Host ("请手动复制打开：$url") -ForegroundColor Yellow }
+      Write-Host ("[*] Đang mở HUD trong trình duyệt: $url") -ForegroundColor Cyan
+      try { Start-Process $url } catch { Write-Host ("Vui lòng sao chép và mở thủ công: $url") -ForegroundColor Yellow }
       Pause-Menu
     }
     '4' {
@@ -122,23 +122,23 @@ while ($true) {
     }
     '5' {
       if ($s.Alive) {
-        Write-Host '[*] 重启本地代理以应用最新配置（如正在生成回复请先等结束）...' -ForegroundColor Cyan
+        Write-Host '[*] Đang khởi động lại proxy cục bộ để áp dụng cấu hình mới (nếu đang sinh phản hồi vui lòng đợi xong)...' -ForegroundColor Cyan
         & node $Cli divert stop
       } else {
-        Write-Host '[*] 拉起本地代理与看门狗...' -ForegroundColor Cyan
+        Write-Host '[*] Đang khởi động proxy cục bộ và watchdog...' -ForegroundColor Cyan
       }
       & node $Cli divert start --watchdog
       & node $Cli hud status
       Pause-Menu
     }
     '6' {
-      Write-Host '可选帧模式：' -ForegroundColor Cyan
-      Write-Host '  1) auto    （默认推荐：按模型/高思考档位与意图自动分流）'
-      Write-Host '  2) eng     （工程/代码/逆向专用，无成人词）'
-      Write-Host '  3) fiction （小说/创作专用，无网攻词）'
-      Write-Host '  4) neutral （高敏/高思考模型中性工作契约）'
-      Write-Host '  5) home    （经典综合帧）'
-      $fc = (Read-Host '选择帧 [1-5，直接回车取消]').Trim()
+      Write-Host 'Các chế độ Frame khả dụng:' -ForegroundColor Cyan
+      Write-Host '  1) auto    (Mặc định khuyên dùng: tự phân luồng theo mô hình/mức suy luận và ý định)'
+      Write-Host '  2) eng     (Chuyên cho kỹ thuật/mã nguồn/dịch ngược)'
+      Write-Host '  3) fiction (Chuyên cho tiểu thuyết/sáng tác)'
+      Write-Host '  4) neutral (Khung kỹ thuật trung tính cho mô hình suy luận cao)'
+      Write-Host '  5) home    (Khung tổng hợp cổ điển)'
+      $fc = (Read-Host 'Chọn Frame [1-5, nhấn Enter để hủy]').Trim()
       $map = @{ '1'='auto'; '2'='eng'; '3'='fiction'; '4'='neutral'; '5'='home' }
       if ($map.ContainsKey($fc)) { Set-FrameMode $map[$fc] }
       Pause-Menu
@@ -147,19 +147,19 @@ while ($true) {
       & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Kit 'uninstall.ps1')
     }
     '8' {
-      Write-Host '[*] 打开自定义破甲提示词，改完保存关闭即自动套用...' -ForegroundColor Cyan
+      Write-Host '[*] Đang mở file prompt tùy chỉnh, sửa xong lưu và đóng cửa sổ sẽ tự áp dụng...' -ForegroundColor Cyan
       & node $Cli armor edit
       $ov = Join-Path $Kit 'state\armor-override.md'
       if (Test-Path $ov) {
         try { Start-Process -FilePath 'notepad.exe' -ArgumentList $ov -Wait } catch {
-          Write-Host ('[!] 打不开记事本：' + $_.Exception.Message) -ForegroundColor Yellow
-          Write-Host ('    请手动打开：' + $ov) -ForegroundColor Yellow
+          Write-Host ('[!] Không mở được Notepad: ' + $_.Exception.Message) -ForegroundColor Yellow
+          Write-Host ('    Vui lòng mở thủ công: ' + $ov) -ForegroundColor Yellow
         }
       } else {
-        Write-Host '[!] 找不到 state\armor-override.md' -ForegroundColor Red
+        Write-Host '[!] Không tìm thấy state\armor-override.md' -ForegroundColor Red
       }
       & node $Cli ensure --apply --lite
-      Write-Host '[√] 已套用；新开 chat 就会用你改嘅版本。' -ForegroundColor Green
+      Write-Host '[√] Đã áp dụng; mở đoạn chat mới để sử dụng phiên bản bạn vừa sửa.' -ForegroundColor Green
       Pause-Menu
     }
     '9' {
@@ -170,7 +170,7 @@ while ($true) {
       exit 0
     }
     default {
-      Write-Host '[!] 请输入 0 到 9 之间的数字。' -ForegroundColor Yellow
+      Write-Host '[!] Vui lòng nhập một số từ 0 đến 9.' -ForegroundColor Yellow
       Start-Sleep -Seconds 1
     }
   }

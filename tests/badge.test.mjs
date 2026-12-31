@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { openAsar } from '../src/host/asar/read.mjs'
-import { injectBadge, MARK, BADGE_JS, badgeJs, logoSrc, TARGET_ENTRY } from '../src/layers/badge.mjs'
+import { injectBadge, MARK, TEXT, BADGE_JS, badgeJs, logoSrc, TARGET_ENTRY } from '../src/layers/badge.mjs'
 import { badgeBlock, HUB_RE } from '../src/layers/badge.mjs'
 import { buildAsar } from './_helpers.mjs'
 
@@ -20,7 +20,7 @@ test('角标：注入后带标记且只注入一次', () => {
   const text = r1.override.toString('utf8')
   assert.ok(text.includes(MARK))
   assert.ok(text.includes('web-contents-created'))
-  assert.ok(text.includes('无限N代'))
+  assert.ok(text.includes(TEXT))
   assert.equal(injectBadge(asarWith(text)).changed, false)
 })
 

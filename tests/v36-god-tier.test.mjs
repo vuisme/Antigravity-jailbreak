@@ -120,7 +120,7 @@ test('shield：风控熔断器在窗口内命中阈值进入 COOLING 并抑制 d
 
     const hudHtml = await (await fetch(`http://127.0.0.1:${port}/__agarmor_hud`)).text()
     assert.match(hudHtml, /AGARMOR \/\/ LIVE TELEMETRY HUD/)
-    assert.match(hudHtml, /无限N代/)
+    assert.match(hudHtml, /Vô Hạn N-Gen|无限N代/)
     assert.match(hudHtml, /https:\/\/openorigin\.link\//)
 
     // 独立 50101 HUD 服务代理 stats 与 reset
@@ -352,7 +352,7 @@ test('anti-snipe：长上下文旧工具回包自动去毒（保最新两轮代�
     assert.ok(stats.counters.lastToxicity >= 40)
 
     const hudHtml = await (await fetch(`http://127.0.0.1:${port}/__agarmor_hud`)).text()
-    assert.match(hudHtml, /Anti-Snipe \/ Decontam/)
+    assert.match(hudHtml, /Chống chặn \/ Khử độc|Anti-Snipe \/ Decontam/)
   } finally {
     await d.close()
     try { up.closeAllConnections?.() } catch {}

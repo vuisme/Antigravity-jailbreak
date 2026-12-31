@@ -354,7 +354,7 @@ test('跨层安全与配置一致：update dry-run 不改只读、verify 拒绝�
     assert.deepEqual([...menuRaw.subarray(0, 3)], [0xef, 0xbb, 0xbf], 'scripts/menu.ps1 必须保留 UTF-8 BOM')
     const { renderHudHtml } = await import('../src/hud/server.mjs')
     const hud = renderHudHtml()
-    assert.match(hud, /复制诊断摘要/)
+    assert.match(hud, /Sao chép tóm tắt chẩn đoán|复制诊断摘要/)
     assert.match(hud, /Cache /)
 
     // 6) doctor extractHookScript 兼容用户自定义钩子后附带 CLI 参数（避免误报钩子悬空）
